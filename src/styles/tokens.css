@@ -1,0 +1,212 @@
+/*
+ * Theme tokens.
+ *
+ * The default theme ("slop" in code, the punk-zine look on screen) is the
+ * protest; the AI-flyer exhibits inside it keep their glossy look on purpose.
+ *
+ * --k        chaos multiplier: tilts, offsets, misregistration (1 = zine, 0 = calm)
+ * --glow     grit: grain/texture strength and exhibit glow
+ * --outline  stroke and offset-shadow thickness
+ * The unslop timeline tweens these three from 1 to 0 before the theme flips.
+ */
+:root {
+  --k: 1;
+  --glow: 1;
+  --outline: 1;
+
+  /* Palette (exact values from the reference poster brief) */
+  --bg-poster: #050b19;
+  --navy: #050b19;
+  --navy-2: #071b3b;
+  --navy-3: #0c2754;
+  --blue: #1258d6;
+  --blue-bright: #236cff;
+  --cobalt: #1258d6;
+  --cobalt-deep: #0b3a9c;
+  --orange: #ff650b;
+  --orange-deep: #c94a00;
+  --chalk: #f5f2eb;
+  --paper: #f5f2eb;
+  --paper-2: #ddd4bf;
+  --ink-dark: #050b19;
+  --grey: #a5a5a5;
+  --yellow: #ffd21f;
+  --red: #e8322b;
+  --purple: #7d4dff;
+
+  /* Semantic */
+  --bg: var(--bg-poster);
+  --ink: var(--chalk);
+  --ink-soft: #c9c6bf;
+  --accent: var(--orange);
+  --line: rgb(245 242 235 / 0.18);
+
+  /* AI-exhibit palette, used only inside Wall of Shame flyers and the Anatomy specimen */
+  --pink: #ff2bd6;
+  --cyan: #00f0ff;
+  --green: #39ff14;
+  --gold: #ffc23d;
+  --grad-sunset: linear-gradient(180deg, #fff6a0 0%, #ffe600 22%, #ff7a00 48%, var(--pink) 74%, #9d4dff 100%);
+  --grad-rainbow: linear-gradient(90deg, var(--pink), #ffe600, var(--cyan), var(--green), var(--pink));
+  --grad-gold: linear-gradient(180deg, #fffbe0 0%, #ffd76a 40%, #d48a00 60%, #ffcf4a 100%);
+  --grad-ice: linear-gradient(180deg, #ffffff 0%, var(--cyan) 45%, #2b6bff 100%);
+  --grad-toxic: linear-gradient(180deg, #f4ff9a 0%, var(--green) 45%, #00a86b 100%);
+
+  /* Type */
+  --f-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --f-heavy: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --f-italic: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-hand: 'Permanent Marker', 'Comic Sans MS', cursive;
+  --f-mono: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --f-clean: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Exhibit fonts */
+  --f-condensed: 'Anton', Impact, sans-serif;
+  --f-bebas: 'Anton', Impact, sans-serif;
+  --f-script: 'Pacifico', 'Brush Script MT', cursive;
+  --f-script-2: 'Pacifico', 'Brush Script MT', cursive;
+  --f-western: 'Rye', Georgia, serif;
+  --f-slab: 'Rye', Georgia, serif;
+  --f-comic: 'Bangers', 'Comic Sans MS', sans-serif;
+  --f-drip: 'Creepster', 'Bangers', fantasy;
+
+  /* Textures */
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tex-distress: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 0 0 0 12.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
+  --halftone: radial-gradient(circle at center, currentColor 0 1.6px, transparent 2px);
+  /* White dust specks and scratches: the photocopied look of the poster background. */
+  --tex-dust: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 26 0 0 0 -19.5'/></filter><rect width='100%25' height='100%25' filter='url(%23s)'/></svg>");
+  --tex-scratch: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='white' stroke-linecap='round'><g stroke-width='.8' opacity='.7'><path d='M20 40 146 54M212 8l20 150M300 82l96-12M58 204l12 126M150 262l180 38M250 362l132 30M8 382l84-32M340 150l22 100M120 120l40 4M30 300c30-6 50-2 70 8M260 210c20 10 44 12 70 6'/></g><g stroke-width='1.6' opacity='.45'><path d='M90 20l-30 60M380 300l-40 60M190 180l60-20'/></g></svg>");
+  /* Big soft photocopier toner blotches (white, for screen blending). */
+  --tex-blotch: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.2 0 0 0 -1.75'/></filter><rect width='100%25' height='100%25' filter='url(%23b)'/></svg>");
+  /* Random print-shop marks: registration targets, x's, staples, coffee ring, fold creases. */
+  --tex-marks: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='820' height='720' fill='none' stroke='white' stroke-linecap='round'><g stroke-width='2' opacity='.85'><circle cx='120' cy='90' r='16'/><path d='M96 90h48M120 66v48M640 560l18 18M658 560l-18 18M520 120l14 14M534 120l-14 14M300 610c20-14 40 10 60-4s40 8 60-6M700 200h22v6h-22ZM60 420h20v5H60ZM200 300l3 3M520 420l2 2M760 80l2 3M40 650l3 2M250 470l40-6M262 478l22-2'/><circle cx='430' cy='300' r='34' stroke-dasharray='140 26 40 14' opacity='.6'/><circle cx='720' cy='420' r='10'/><path d='M708 420h24M720 408v24'/></g><g stroke-width='1.2' opacity='.5'><path d='M0 250 820 228M390 0l22 720'/></g><path d='M0 530 820 480' stroke-width='16' opacity='.08'/></svg>");
+  /* Worn-ink specks in navy, laid over printed orange / chalk panels. */
+  --tex-wear: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='17' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .02 0 0 0 0 .04 0 0 0 0 .1 22 0 0 0 -16.3'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>");
+  /* Old paste-up posters ghosting through on the Wall of Shame. */
+  --tex-pasteup: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='600'><g fill='%230c2754' opacity='.75'><path d='M20 30 260 10 270 250 30 270Z'/><path d='M420 60 680 80 660 330 400 300Z'/><path d='M160 330 400 350 380 590 150 570Z'/></g><path d='M300 200 470 190 480 420 310 430Z' fill='%23071b3b'/><g fill='none' stroke='%231258d6' stroke-width='3' opacity='.4'><path d='M40 120h200M40 140h160M40 160h180M430 150h200M430 170h150M180 420h180M180 440h140'/></g><g fill='%23f5f2eb' opacity='.06'><path d='M520 380h150v200H520Z'/></g></svg>");
+  /* Rough brush-stroke patches (with dry-brush gaps), stretched to any box. Backgrounds, not masks,
+     so focus outlines on buttons painted with them are never clipped. */
+  --brush-blue: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path fill='%231258d6' fill-rule='evenodd' d='M7 15 40 8l50 5 50-9 60 6 60-7 60 6 52-4 22 8-4 18 6 22-8 22 6 18-46 4-50-6-60 7-60-6-60 7-60-6-46 5-12-17 6-22-7-22ZM320 24h66v1.6h-66ZM290 76h96v1.4h-96ZM12 38h46v1.4H12ZM20 82h70v1.2H20Z'/><path fill='%231258d6' d='M372 1h26v3h-26ZM380 97h18v2h-18ZM0 48h5v5H0ZM2 6h22v2H2Z'/></svg>");
+  --brush-orange: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path fill='%23ff650b' fill-rule='evenodd' d='M5 10 50 6l60 4 70-6 80 5 70-4 60 4 2 20-3 26 4 26-6 12-70 2-80-4-70 4-80-3-60 3-2-16 3-24-4-26ZM330 20h56v1.4h-56ZM14 80h60v1.4H14Z'/></svg>");
+  --brush-navy: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path fill='%23050b19' d='M7 15 40 8l50 5 50-9 60 6 60-7 60 6 52-4 22 8-4 18 6 22-8 22 6 18-46 4-50-6-60 7-60-6-60 7-60-6-46 5-12-17 6-22-7-22Z'/></svg>");
+  /* Hand-drawn double-line frames, stretched to any box. */
+  --frame-orange: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none' fill='none' stroke='%23ff650b' stroke-linejoin='round'><path vector-effect='non-scaling-stroke' stroke-width='3.5' d='M3 5 60 2.5l70 3 67-3 .8 38-1.6 30 1.6 27-78-2-60 3-57-2 2-36-2-30Z'/><path vector-effect='non-scaling-stroke' stroke-width='1.6' opacity='.85' d='M6 8 80 6l112-1 1 40 1 48-90 1-98-2 1-40Z'/></svg>");
+  --frame-white: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none' fill='none' stroke='%23f5f2eb' stroke-linejoin='round'><path vector-effect='non-scaling-stroke' stroke-width='3' d='M3 5 60 2.5l70 3 67-3 .8 38-1.6 30 1.6 27-78-2-60 3-57-2 2-36-2-30Z'/></svg>");
+  --frame-blue: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none' fill='none' stroke='%23236cff' stroke-linejoin='round'><path vector-effect='non-scaling-stroke' stroke-width='3' d='M3 5 60 2.5l70 3 67-3 .8 38-1.6 30 1.6 27-78-2-60 3-57-2 2-36-2-30Z'/></svg>");
+
+  --torn-both: polygon(0% 5px,2.5% 6px,5% 1px,7.5% 2px,10% 4px,12.5% 5px,15% 1px,17.5% 9px,20% 6px,22.5% 4px,25% 3px,27.5% 8px,30% 7px,32.5% 1px,35% 5px,37.5% 2px,40% 7px,42.5% 2px,45% 6px,47.5% 5px,50% 2px,52.5% 1px,55% 9px,57.5% 10px,60% 1px,62.5% 4px,65% 10px,67.5% 2px,70% 4px,72.5% 6px,75% 7px,77.5% 3px,80% 2px,82.5% 10px,85% 4px,87.5% 2px,90% 5px,92.5% 3px,95% 2px,97.5% 8px,100% 4px,100% calc(100% - 10px),97.5% calc(100% - 7px),95% calc(100% - 2px),92.5% calc(100% - 3px),90% calc(100% - 4px),87.5% calc(100% - 5px),85% calc(100% - 6px),82.5% calc(100% - 6px),80% calc(100% - 5px),77.5% calc(100% - 4px),75% calc(100% - 9px),72.5% calc(100% - 8px),70% calc(100% - 4px),67.5% calc(100% - 9px),65% calc(100% - 9px),62.5% calc(100% - 1px),60% calc(100% - 1px),57.5% calc(100% - 5px),55% calc(100% - 1px),52.5% calc(100% - 1px),50% calc(100% - 1px),47.5% calc(100% - 10px),45% calc(100% - 6px),42.5% calc(100% - 3px),40% calc(100% - 3px),37.5% calc(100% - 1px),35% calc(100% - 7px),32.5% calc(100% - 7px),30% calc(100% - 1px),27.5% calc(100% - 9px),25% calc(100% - 8px),22.5% calc(100% - 3px),20% calc(100% - 4px),17.5% calc(100% - 1px),15% calc(100% - 3px),12.5% calc(100% - 9px),10% calc(100% - 1px),7.5% calc(100% - 5px),5% calc(100% - 9px),2.5% calc(100% - 6px),0% calc(100% - 7px));
+  --torn-top: polygon(0% 10px,2.5% 12px,5% 2px,7.5% 4px,10% 8px,12.5% 10px,15% 2px,17.5% 18px,20% 12px,22.5% 8px,25% 6px,27.5% 16px,30% 14px,32.5% 2px,35% 10px,37.5% 4px,40% 14px,42.5% 4px,45% 12px,47.5% 10px,50% 4px,52.5% 2px,55% 18px,57.5% 20px,60% 2px,62.5% 8px,65% 20px,67.5% 4px,70% 8px,72.5% 12px,75% 14px,77.5% 6px,80% 4px,82.5% 20px,85% 8px,87.5% 4px,90% 10px,92.5% 6px,95% 4px,97.5% 16px,100% 8px,100% 100%,0% 100%);
+  --torn-strip: polygon(0% 3px,4% 7px,8% 4px,12% 7px,16% 2px,20% 6px,24% 5px,28% 6px,32% 2px,36% 0px,40% 1px,44% 1px,48% 2px,52% 4px,56% 6px,60% 7px,64% 3px,68% 0px,72% 3px,76% 2px,80% 6px,84% 0px,88% 3px,92% 6px,96% 3px,100% 3px,100% 100%,96% 100%,92% 100%,88% calc(100% - 4px),84% calc(100% - 3px),80% calc(100% - 6px),76% calc(100% - 3px),72% calc(100% - 5px),68% calc(100% - 5px),64% calc(100% - 2px),60% calc(100% - 4px),56% calc(100% - 2px),52% calc(100% - 5px),48% calc(100% - 3px),44% calc(100% - 1px),40% calc(100% - 2px),36% calc(100% - 7px),32% calc(100% - 6px),28% calc(100% - 4px),24% calc(100% - 5px),20% 100%,16% calc(100% - 1px),12% calc(100% - 3px),8% calc(100% - 1px),4% calc(100% - 4px),0% calc(100% - 3px));
+
+  --radius: 0px;
+  --section-max: 1240px;
+  --topbar-h: 52px;
+
+  color-scheme: dark;
+}
+
+html[data-theme='clean'] {
+  --k: 0;
+  --glow: 0;
+  --outline: 0;
+
+  --bg: #fafaf7;
+  --bg-2: #f1f0ea;
+  --bg-3: #ffffff;
+  --ink: #1c1c1e;
+  --ink-soft: #55555c;
+  --accent: #2348c7;
+  --line: #e2e1da;
+
+  --f-display: var(--f-clean);
+  --f-heavy: var(--f-clean);
+  --f-italic: var(--f-clean);
+  --f-hand: var(--f-clean);
+  --f-mono: var(--f-clean);
+  --f-body: var(--f-clean);
+  --f-condensed: var(--f-clean);
+  --f-bebas: var(--f-clean);
+  --f-script: var(--f-clean);
+  --f-script-2: var(--f-clean);
+  --f-western: var(--f-clean);
+  --f-slab: var(--f-clean);
+  --f-comic: var(--f-clean);
+  --f-drip: var(--f-clean);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  background: var(--orange);
+  color: var(--ink-dark);
+  font: 700 1rem/1 var(--f-mono);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+html[data-theme='clean'] :focus-visible {
+  outline-color: var(--accent);
+}
+
+.noscript {
+  padding: 2rem;
+  text-align: center;
+  font: 600 1.2rem var(--f-clean);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

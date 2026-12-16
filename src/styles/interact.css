@@ -1,0 +1,377 @@
+/* ==========================================================================
+   INTERACTIONS: sound toggle, the collapsible rant, the flyer carousel and
+   the "Spot the slop" game. Loaded last. Unscoped rules work in both themes;
+   html[data-theme='slop'] rules give them the AI-flyer look.
+   ========================================================================== */
+
+/* Several components set display on these, which would beat the hidden attribute. */
+.message__more[hidden],
+.callout__text[hidden],
+.callout__hidden[hidden] {
+  display: none !important;
+}
+
+/* ---------- Sound toggle (top bar) ---------- */
+.topbar__sound {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: 600 0.9rem/1 var(--f-clean, system-ui);
+  color: inherit;
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.topbar__sound-icon::before {
+  content: '\1F514'; /* bell */
+}
+.topbar__sound[aria-pressed='false'] .topbar__sound-icon::before {
+  content: '\1F515'; /* bell with slash */
+}
+.topbar__sound[aria-pressed='false'] .topbar__sound-text {
+  text-decoration: line-through;
+}
+html[data-theme='slop'] .topbar__sound {
+  font: 400 clamp(0.85rem, 1.1vw, 1rem)/1 var(--f-heavy);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #2a1600;
+  background: var(--fx-gold);
+  border: 2px solid #5a3000;
+  box-shadow: 0 3px 0 #7a0000, 0 0 calc(var(--glow) * 10px) #ffd21f;
+}
+html[data-theme='slop'] .topbar__sound[aria-pressed='false'] {
+  color: #fff;
+  background: #333;
+  box-shadow: 0 3px 0 #000;
+}
+html[data-theme='slop'] .topbar__sound:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .topbar__sound-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .topbar__sound {
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* ---------- Big, easy buttons everywhere ---------- */
+.slop-btn,
+.topbar__link,
+.contents a,
+.wall__nav,
+.game__reveal {
+  min-height: 44px;
+}
+html[data-theme='slop'] :is(.slop-btn, .wall__nav, .game__reveal, .hotspot):focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px #000;
+}
+
+/* ---------- Rant: "Read the full rant" ---------- */
+.message__toggle {
+  justify-self: start;
+  margin: 1.2rem 0 0;
+}
+html[data-theme='slop'] .message__toggle {
+  padding: 0.8em 1.4em;
+  font: 400 clamp(1.05rem, 1.6vw, 1.35rem)/1 var(--f-heavy);
+  color: #2a1600;
+  background: var(--fx-gold);
+  border: 3px solid #5a3000;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 #7a0000, 0 0 calc(var(--glow) * 18px) #ffd21f;
+  filter: none;
+  transform: none;
+  rotate: calc(var(--k) * -2deg);
+}
+html[data-theme='slop'] .message__toggle:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 0 #7a0000, 0 0 calc(var(--glow) * 26px) #ffd21f;
+  filter: none;
+}
+html[data-theme='slop'] .message__toggle:active {
+  translate: 0 4px;
+  box-shadow: 0 2px 0 #7a0000;
+}
+.message__more:not([hidden]) {
+  margin-top: 1.4rem;
+}
+html[data-theme='slop'] .message > .letters {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Wall: one row of flyers you can swipe or step through ---------- */
+.wall__carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.4rem, 1.5vw, 1rem);
+}
+html .wall__carousel .wall__grid {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.8rem);
+  columns: auto;
+  max-width: none;
+  margin: 0;
+  padding: 2rem 0.6rem 1.4rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.6rem;
+  scrollbar-width: thin;
+}
+html .wall__carousel .shame-card {
+  flex: 0 0 clamp(13rem, 21vw, 17rem);
+  margin: 0;
+  scroll-snap-align: start;
+}
+.wall__grid:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 4px;
+}
+.wall__nav {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  padding: 0 0 0.2rem;
+  font: 700 2.2rem/1 system-ui, sans-serif;
+  color: inherit;
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.wall__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+html[data-theme='slop'] .wall__nav {
+  color: #111;
+  background: radial-gradient(circle at 35% 30%, #fff7a8, #ffd21f 45%, #e08a00);
+  border: 3px solid #111;
+  box-shadow: 0 5px 0 #111, 0 0 calc(var(--glow) * 16px) #ffd21f;
+}
+html[data-theme='slop'] .wall__nav:not(:disabled):hover {
+  translate: 0 -2px;
+}
+html[data-theme='slop'] .wall__nav:not(:disabled):active {
+  translate: 0 3px;
+  box-shadow: 0 2px 0 #111;
+}
+@media (max-width: 640px) {
+  .wall__carousel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wall__nav {
+    position: absolute;
+    z-index: 4;
+    top: 40%;
+    width: 2.9rem;
+    height: 2.9rem;
+    font-size: 1.8rem;
+  }
+  .wall__nav--prev { left: -0.3rem; }
+  .wall__nav--next { right: -0.3rem; }
+  html .wall__carousel .shame-card {
+    flex-basis: 72vw;
+  }
+}
+
+/* ---------- Anatomy: "Spot the slop" ---------- */
+:where(.hotspot) {
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.anatomy__stage {
+  align-items: start;
+}
+.game {
+  display: grid;
+  gap: 0.8rem;
+}
+.game__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+.game__score,
+.game__time {
+  margin: 0;
+}
+.game__reveal {
+  margin-left: auto;
+}
+.game__status {
+  min-height: 2.6em;
+  margin: 0;
+}
+.callout {
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+}
+.callout__hidden {
+  font-style: italic;
+  opacity: 0.6;
+}
+.callout.is-found {
+  animation: callout-in 0.4s ease-out;
+}
+@keyframes callout-in {
+  from { opacity: 0; translate: 12px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .callout.is-found { animation: none; }
+}
+
+html[data-theme='slop'] .game__score {
+  font: 400 clamp(1.4rem, 2.4vw, 2rem)/1 var(--f-comic);
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-shadow: 0 0 10px #ff2bd6, 0 2px 0 #12002e;
+}
+html[data-theme='slop'] .game__count {
+  color: #ffe600;
+  font-weight: 400;
+}
+html[data-theme='slop'] .game__time {
+  padding: 0.3em 0.6em;
+  font: 400 1.1rem/1 var(--f-comic);
+  color: #00f0ff;
+  background: rgb(18 0 46 / 0.8);
+  border: 2px solid #00f0ff;
+  border-radius: 6px;
+  box-shadow: 0 0 calc(var(--glow) * 10px) #00f0ff;
+}
+html[data-theme='slop'] .game__reveal {
+  padding: 0.7em 1.2em;
+  font: 400 clamp(0.95rem, 1.3vw, 1.15rem)/1 var(--f-heavy);
+  color: #fff;
+  background: linear-gradient(180deg, #ff5fd2, #c2007a);
+  border: 3px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #5a0040, 0 0 calc(var(--glow) * 18px) #ff2bd6;
+  filter: none;
+  transform: none;
+  text-shadow: 0 2px 0 #5a0040;
+}
+html[data-theme='slop'] .game__reveal:hover {
+  translate: 0 -2px;
+  filter: none;
+}
+html[data-theme='slop'] .game__status {
+  padding: 0.6rem 0.9rem;
+  font: 600 1.05rem/1.3 var(--f-body);
+  color: #fff;
+  background: rgb(18 0 46 / 0.78);
+  border-left: 5px solid #ffe600;
+}
+html[data-theme='slop'] .callout {
+  padding: 0.4rem 0;
+}
+html[data-theme='slop'] .callout:not(.is-found) .callout__num {
+  filter: grayscale(1) brightness(0.6);
+}
+html[data-theme='slop'] .callout__hidden {
+  font: 400 1.05rem/1 var(--f-comic);
+  letter-spacing: 0.05em;
+  color: #8f7ab8;
+}
+
+/* Hotspots: invisible until hovered, focused or found. */
+html[data-theme='slop'] .specimen .hotspot {
+  cursor: crosshair;
+  transition: box-shadow 0.15s ease, outline-color 0.15s ease;
+}
+html[data-theme='slop'] .specimen .hotspot:hover {
+  --ring: 0.6;
+}
+html[data-theme='slop'] .specimen .hotspot.is-found {
+  --ring: 1;
+  outline-color: #39ff14;
+  cursor: default;
+}
+html[data-theme='slop'] .specimen .hotspot.is-found:focus-visible {
+  outline: 4px solid #fff;
+}
+.hotspot .anatomy__marker {
+  opacity: 0;
+  scale: 0.3;
+  transition: opacity 0.2s ease, scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.hotspot.is-found .anatomy__marker {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (max-width: 899px) {
+  html[data-theme='slop'] .specimen {
+    justify-self: center;
+  }
+}
+
+/* ---------- Compact layout: smaller headline art so the page fits in fewer screens ---------- */
+@media (min-width: 641px) {
+  html[data-theme='slop'] .hero {
+    --crowd-w: clamp(340px, 44vw, 640px);
+    min-height: 0;
+  }
+  html[data-theme='slop'] .hero__title {
+    width: min(600px, 80vw);
+  }
+  html[data-theme='slop'] .hero__sub-word {
+    width: min(420px, 60vw);
+  }
+}
+html[data-theme='slop'] .wordmark--section {
+  width: min(480px, 84vw);
+}
+html[data-theme='slop'] .section:not(.hero) {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+/* Spot the slop: unfound rows sit two per line; a found trope spans the panel (callouts--grid). */
+html[data-theme='slop'] .game .callouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+  align-content: start;
+}
+html[data-theme='slop'] .game .callout:not(:has(.callout__text[hidden])) {
+  grid-column: 1 / -1;
+}
+/* ---------- Mobile ---------- */
+/* Decorations that poke past the screen edge must not make the page scroll sideways.
+   body's overflow-x: hidden is not enough on mobile browsers, so clip both. */
+html,
+body {
+  overflow-x: clip;
+}
+@media (max-width: 640px) {
+  /* The tear-off tabs hang at the bottom of the petition; leave room so they don't cover its fine print. */
+  html[data-theme] .section.petition:not(.hero) {
+    padding-bottom: 10rem;
+  }
+}

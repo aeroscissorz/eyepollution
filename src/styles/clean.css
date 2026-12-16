@@ -1,0 +1,820 @@
+/* ==========================================================================
+   CLEAN THEME
+   What the page looks like after you sign: one typeface, one accent color,
+   room to breathe. Font families are switched by tokens.css; this file
+   removes texture and decoration and resets the layout to a calm column.
+   ========================================================================== */
+html[data-theme='clean'] {
+  scroll-behavior: auto;
+}
+html[data-theme='clean'] body {
+  font-family: var(--f-clean);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+html[data-theme='clean'] body::after,
+html[data-theme='clean'] .slop-deco,
+html[data-theme='clean'] .anatomy__marker,
+html[data-theme='clean'] .callout__line,
+html[data-theme='clean'] .specimen__flare-wrap,
+html[data-theme='clean'] .specimen__astronaut,
+html[data-theme='clean'] .specimen__burst-wrap,
+html[data-theme='clean'] .lens-flare,
+html[data-theme='clean'] .label::before {
+  display: none !important;
+}
+
+/* No textures, tilts, offsets, masks or torn edges anywhere. */
+html[data-theme='clean'] *,
+html[data-theme='clean'] *::before,
+html[data-theme='clean'] *::after {
+  animation: none !important;
+  rotate: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  background-blend-mode: normal !important;
+  font-style: normal;
+}
+
+/* ---------- Primitives ---------- */
+html[data-theme='clean'] .label {
+  display: block;
+  font-family: var(--f-clean);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+html[data-theme='clean'] .display,
+html[data-theme='clean'] .display--accent {
+  display: inline;
+  padding: 0;
+  font-family: var(--f-clean);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .tape {
+  display: block;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  background: none;
+  font-family: var(--f-clean);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .panel,
+html[data-theme='clean'] .panel--ink,
+html[data-theme='clean'] .panel--paper {
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+}
+html[data-theme='clean'] .fine-print {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  max-width: 38rem;
+  font-family: var(--f-clean);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .slop-btn {
+  translate: none;
+  padding: 0.7rem 1.2rem;
+  font-family: var(--f-clean);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 8px;
+}
+html[data-theme='clean'] .hl {
+  padding: 0;
+  background: none;
+  font-weight: 600;
+}
+
+/* ---------- Top bar ---------- */
+html[data-theme='clean'] .topbar {
+  background: rgb(250 250 247 / 0.96);
+  border-bottom: 1px solid var(--line);
+}
+html[data-theme='clean'] .topbar__logo {
+  font: 700 1rem/1 var(--f-clean);
+  text-transform: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .topbar__issue {
+  padding: 0;
+  font: 400 0.8rem/1 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-soft);
+  background: none;
+}
+html[data-theme='clean'] .topbar__link {
+  font: 500 0.9rem/1 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+}
+html[data-theme='clean'] .topbar__num {
+  display: none;
+}
+html[data-theme='clean'] .topbar__link:hover {
+  background: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .topbar__link.is-active {
+  color: var(--ink);
+  background: none;
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Sections ---------- */
+html[data-theme='clean'] .section,
+html[data-theme='clean'] .paper,
+html[data-theme='clean'] .anatomy,
+html[data-theme='clean'] .wall,
+html[data-theme='clean'] .petition,
+html[data-theme='clean'] .hero {
+  margin-top: 0;
+  padding: clamp(3rem, 8vw, 5rem) 1.25rem;
+  color: var(--ink);
+  background: none;
+  overflow: visible;
+}
+html[data-theme='clean'] .section > * {
+  max-width: 44rem;
+}
+html[data-theme='clean'] .section + .section {
+  border-top: 1px solid var(--line);
+}
+html[data-theme='clean'] .section-head,
+html[data-theme='clean'] .section-head--split {
+  display: block;
+  margin-bottom: 2rem;
+}
+html[data-theme='clean'] .section-head__kicker {
+  margin-bottom: 0.4rem;
+}
+html[data-theme='clean'] .section-head__title {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+html[data-theme='clean'] .section-head__note {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--f-clean);
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+/* Hero */
+html[data-theme='clean'] .hero {
+  min-height: auto;
+  padding-top: calc(var(--topbar-h) + clamp(3rem, 10vw, 5rem));
+}
+html[data-theme='clean'] .hero__grid {
+  display: flex;
+  flex-direction: column;
+  max-width: 44rem;
+}
+html[data-theme='clean'] .hero__head { order: 0; }
+html[data-theme='clean'] .hero__lead { order: 1; }
+html[data-theme='clean'] .hero__actions { order: 2; }
+html[data-theme='clean'] .warnings { order: 3; margin-top: 2.5rem; }
+html[data-theme='clean'] .facts { order: 4; margin-top: 1.75rem; }
+html[data-theme='clean'] .hero__price { order: 5; margin-top: 1rem; }
+html[data-theme='clean'] .contents { order: 6; margin-top: 1.75rem; }
+html[data-theme='clean'] .hero__fine { order: 7; }
+html[data-theme='clean'] .hero__title {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+  margin-top: 0.5rem;
+}
+html[data-theme='clean'] .hero__line {
+  overflow: visible;
+  padding: 0;
+}
+html[data-theme='clean'] .hero__title-top,
+html[data-theme='clean'] .hero__title-bottom {
+  margin: 0;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+}
+html[data-theme='clean'] .hero__subtitle {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+html[data-theme='clean'] .hero__lead {
+  max-width: none;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .hero__actions {
+  margin-top: 1.5rem;
+}
+html[data-theme='clean'] .warnings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+html[data-theme='clean'] .warning {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  font: 500 0.875rem/1.3 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+  background: var(--bg-2);
+  border: 0;
+  border-radius: 999px;
+}
+html[data-theme='clean'] .warning__icon {
+  width: auto;
+  border: 0;
+  font-size: 0.9rem;
+}
+html[data-theme='clean'] .facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  border: 0;
+}
+html[data-theme='clean'] .facts__row {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+html[data-theme='clean'] .facts dt,
+html[data-theme='clean'] .facts__row:last-child dt {
+  font: 400 0.8rem/1.3 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .facts dd,
+html[data-theme='clean'] .facts__row:last-child dd {
+  margin-top: 0.2rem;
+  font: 600 1rem/1.3 var(--f-clean);
+  text-transform: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .contents a {
+  padding: 0.35rem 0;
+  font: 400 1rem/1.4 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--accent);
+  border: 0;
+}
+html[data-theme='clean'] .contents a:hover {
+  padding-left: 0;
+  text-decoration: underline;
+}
+html[data-theme='clean'] .contents__num {
+  color: var(--ink-soft);
+}
+
+/* Message */
+html[data-theme='clean'] .message__layout {
+  display: block;
+}
+html[data-theme='clean'] .message__p,
+html[data-theme='clean'] .message__p--lead,
+html[data-theme='clean'] .message__p--closing {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--f-clean);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+html[data-theme='clean'] .message__columns {
+  columns: auto;
+  column-rule: none;
+}
+html[data-theme='clean'] .message__aside {
+  margin-top: 2.5rem;
+  gap: 2rem;
+}
+html[data-theme='clean'] .pullquote {
+  padding: 0 0 0 1.25rem;
+  border: 0;
+  border-left: 3px solid var(--accent);
+}
+html[data-theme='clean'] .pullquote p {
+  font: 600 1.35rem/1.4 var(--f-clean);
+  text-transform: none;
+}
+html[data-theme='clean'] .message__symptoms .label {
+  color: var(--ink);
+}
+html[data-theme='clean'] .emoji-list {
+  font: 400 1rem/1.5 var(--f-clean);
+}
+html[data-theme='clean'] .emoji-list li {
+  padding: 0.3rem 0;
+  border: 0;
+}
+html[data-theme='clean'] .letters {
+  margin-top: 3rem;
+}
+html[data-theme='clean'] .testimonials {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+html[data-theme='clean'] .testimonial {
+  padding: 1.25rem;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+html[data-theme='clean'] .testimonial__quote {
+  font: 400 1rem/1.5 var(--f-clean);
+}
+html[data-theme='clean'] .testimonial__name {
+  font: 400 0.85rem/1.4 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+
+/* Wall */
+html[data-theme='clean'] .wall > .wall__grid,
+html[data-theme='clean'] .wall > .section-head,
+html[data-theme='clean'] .anatomy > .section-head,
+html[data-theme='clean'] .anatomy > .anatomy__stage {
+  max-width: 64rem;
+}
+html[data-theme='clean'] .wall__grid {
+  columns: 3 14rem;
+  column-gap: 1rem;
+  padding: 0;
+}
+html[data-theme='clean'] .shame-card {
+  margin-bottom: 1rem;
+  padding: 0;
+  background: none;
+  transition: none;
+}
+html[data-theme='clean'] .shame-card:hover {
+  translate: none;
+}
+html[data-theme='clean'] .shame-card img {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+html[data-theme='clean'] .shame-card__caption {
+  margin-top: 0.5rem;
+  font: 400 0.875rem/1.5 var(--f-clean);
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .exhibit-tag {
+  padding: 0;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+}
+html[data-theme='clean'] .flyer {
+  aspect-ratio: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+}
+html[data-theme='clean'] .flyer__kicker {
+  font: 600 0.75rem/1.3 var(--f-clean);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+html[data-theme='clean'] .flyer__title {
+  font: 700 1.35rem/1.25 var(--f-clean);
+  text-transform: none;
+  background: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .starburst {
+  display: inline-block;
+  width: auto;
+  aspect-ratio: auto;
+  padding: 0.15rem 0.55rem;
+  background: var(--bg-2);
+  color: var(--ink-soft);
+  font: 600 0.75rem/1.4 var(--f-clean);
+  text-transform: none;
+  border-radius: 999px;
+}
+html[data-theme='clean'] .flyer__badge {
+  position: static;
+  margin-top: 0.5rem;
+}
+html[data-theme='clean'] .flyer__bar {
+  position: static;
+  margin-top: 0.75rem;
+  padding: 0;
+  font: 400 0.8rem/1.4 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+  background: none;
+}
+
+/* Anatomy: the specimen becomes the well-designed version of the same flyer. */
+html[data-theme='clean'] .anatomy__stage {
+  align-items: start;
+}
+html[data-theme='clean'] .specimen {
+  aspect-ratio: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-3);
+}
+html[data-theme='clean'] .specimen__inner {
+  position: static;
+  align-items: flex-start;
+  padding: 2rem 1.75rem;
+  gap: 0.5rem;
+  text-align: left;
+}
+html[data-theme='clean'] .specimen [data-trope] {
+  outline: none;
+}
+html[data-theme='clean'] .specimen__kicker {
+  font: 600 0.75rem/1.3 var(--f-clean);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+html[data-theme='clean'] .specimen__title,
+html[data-theme='clean'] .specimen__title2 {
+  font: 800 2.25rem/1.1 var(--f-clean);
+  text-transform: none;
+  background: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .specimen__date-wrap {
+  margin-top: 0;
+}
+html[data-theme='clean'] .ribbon,
+html[data-theme='clean'] .specimen__date {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font: 600 1rem/1.4 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+}
+html[data-theme='clean'] .specimen__icons {
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+html[data-theme='clean'] .specimen__icons > span:not(.anatomy__marker) {
+  display: flex;
+  gap: 0.5rem;
+  width: auto;
+}
+html[data-theme='clean'] .specimen__icons small {
+  font: 400 0.95rem/1.4 var(--f-clean);
+  text-transform: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .specimen__fine {
+  max-width: none;
+  margin-top: 0.5rem;
+  font: 400 0.85rem/1.55 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .specimen__bar {
+  align-self: auto;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0 0;
+  font: 400 0.85rem/1.4 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+  background: none;
+  border-top: 1px solid var(--line);
+}
+html[data-theme='clean'] .callout {
+  grid-template-columns: 1.75rem 1fr;
+  align-items: start;
+  padding: 0.5rem 0;
+  border: 0;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+html[data-theme='clean'] .callout__num {
+  width: 1.75rem;
+  height: 1.75rem;
+  font: 600 0.8rem/1 var(--f-clean);
+  color: var(--ink-soft);
+  background: var(--bg-2);
+  border-radius: 50%;
+}
+html[data-theme='clean'] .callout__label {
+  font: 600 1rem/1.4 var(--f-clean);
+  text-transform: none;
+  color: var(--ink);
+}
+html[data-theme='clean'] .callout__detail {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* Petition */
+html[data-theme='clean'] .petition__grid {
+  display: block;
+}
+html[data-theme='clean'] .petition__pledge {
+  font: 400 1.05rem/1.7 var(--f-clean);
+}
+html[data-theme='clean'] .petition__box {
+  margin-top: 2rem;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+html[data-theme='clean'] .petition__counter {
+  padding: 0;
+  border: 0;
+}
+html[data-theme='clean'] .petition__count {
+  font: 800 clamp(2.5rem, 7vw, 3.5rem)/1.1 var(--f-clean);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+html[data-theme='clean'] .petition__count[data-state='offline'] {
+  font: 400 1rem/1.4 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .petition__count-label {
+  order: 2;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .petition__status,
+html[data-theme='clean'] .petition__signed {
+  padding: 0;
+  border: 0;
+  font: 400 1rem/1.5 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .petition__status:not(:empty)::before {
+  content: none;
+}
+html[data-theme='clean'] .petition__signed {
+  color: #1d7a46;
+  font-weight: 600;
+}
+html[data-theme='clean'] .thanks {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+html[data-theme='clean'] .thanks__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+html[data-theme='clean'] .thanks p {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+}
+
+/* Footer */
+html[data-theme='clean'] .footer {
+  margin-top: 0;
+  color: var(--ink);
+  background: none;
+  border-top: 1px solid var(--line);
+}
+html[data-theme='clean'] .footer__shout {
+  max-width: 44rem;
+  padding: 2.5rem 1.25rem 0;
+  font: 600 1rem/1.5 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .footer__inner {
+  max-width: 44rem;
+  padding: 0 1.25rem 3rem;
+}
+html[data-theme='clean'] .footer__bar {
+  gap: 0.25rem 1.5rem;
+  font: 400 0.9rem/1.5 var(--f-clean);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink-soft);
+  border-top: 0;
+  border-bottom: 0;
+}
+html[data-theme='clean'] .footer__bar li + li::before {
+  content: none;
+}
+html[data-theme='clean'] .footer__privacy,
+html[data-theme='clean'] .footer__credit {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .hero__fine {
+  margin: 2.5rem 0 0;
+}
+
+/* ---------- Poster components: strip every brush, frame and slab ---------- */
+html[data-theme='clean'] body::before {
+  display: none;
+}
+html[data-theme='clean'] .label {
+  width: auto;
+  padding: 0;
+  background: none;
+}
+html[data-theme='clean'] .hl {
+  color: inherit;
+}
+html[data-theme='clean'] .hero__title-top {
+  padding: 0;
+  background: none;
+}
+html[data-theme='clean'] .hero__line--top {
+  margin: 0;
+}
+html[data-theme='clean'] .hero__title {
+  display: flex;
+  justify-content: flex-start;
+}
+html[data-theme='clean'] .hero__head,
+html[data-theme='clean'] .hero__subtitle {
+  display: block;
+  text-align: left;
+}
+html[data-theme='clean'] .hero__sub-lead,
+html[data-theme='clean'] .hero__sub-word {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  background: none;
+}
+html[data-theme='clean'] .hero__actions {
+  display: flex;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+html[data-theme='clean'] .hero__annotation {
+  display: none;
+}
+html[data-theme='clean'] .hero__lead {
+  font: 400 1.05rem/1.6 var(--f-clean);
+  text-transform: none;
+}
+html[data-theme='clean'] .warning__icon {
+  width: 1rem;
+  color: var(--ink-soft);
+}
+html[data-theme='clean'] .warning--2 .warning__text {
+  color: inherit;
+}
+html[data-theme='clean'] .fact,
+html[data-theme='clean'] .facts--price {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+html[data-theme='clean'] .fact dt::after {
+  content: none;
+}
+html[data-theme='clean'] .fact__icon,
+html[data-theme='clean'] .warning__icon {
+  display: none;
+}
+html[data-theme='clean'] .fact__month,
+html[data-theme='clean'] .fact__day {
+  display: inline;
+  font: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+html[data-theme='clean'] .fact--time {
+  display: block;
+}
+html[data-theme='clean'] .fact--price dd {
+  max-width: none;
+}
+html[data-theme='clean'] .contents__title {
+  font-size: 0.78rem;
+}
+html[data-theme='clean'] .contents a::before {
+  content: none;
+}
+html[data-theme='clean'] .contents__num {
+  display: inline;
+  margin-right: 0.8rem;
+}
+html[data-theme='clean'] .contents a:hover {
+  translate: none;
+}
+html[data-theme='clean'] .hero__fine {
+  padding: 0;
+  font: 400 0.8rem/1.5 var(--f-clean);
+  text-transform: none;
+  color: var(--ink-soft);
+  background: none;
+}
+html[data-theme='clean'] .section-head__note,
+html[data-theme='clean'] .pullquote,
+html[data-theme='clean'] .message__p--closing,
+html[data-theme='clean'] .callouts,
+html[data-theme='clean'] .petition__count-label,
+html[data-theme='clean'] .petition__signed {
+  background: none;
+}
+html[data-theme='clean'] .section-head__note {
+  text-transform: none;
+  font-weight: 400;
+}
+html[data-theme='clean'] .message__p--closing {
+  font-style: normal;
+  text-transform: none;
+}
+html[data-theme='clean'] .emoji-list,
+html[data-theme='clean'] .petition__pledge,
+html[data-theme='clean'] .testimonial__quote {
+  text-transform: none;
+}
+html[data-theme='clean'] .callouts {
+  padding: 0;
+}
+html[data-theme='clean'] .callout__detail {
+  font: 400 0.95rem/1.5 var(--f-clean);
+}
+html[data-theme='clean'] .testimonial__name {
+  color: var(--ink-soft) !important;
+}
+html[data-theme='clean'] .footer {
+  background: none;
+}
+html[data-theme='clean'] .footer__banner {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+html[data-theme='clean'] .footer__shout {
+  text-align: left;
+}
+html[data-theme='clean'] .footer__shout-word {
+  display: inline;
+  font: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+html[data-theme='clean'] .footer__bar {
+  padding: 1rem 0;
+}
+html[data-theme='clean'] .footer__privacy,
+html[data-theme='clean'] .footer__credit {
+  font-family: var(--f-clean);
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-e2e
+test-results
+playwright-report
+.env
+.env.local
+.env.*.local
+*.log
+
+# Raw generated artwork (149 MB); the processed images live in public/assets
+design/incoming/

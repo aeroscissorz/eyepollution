@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="slop">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EYE POLLUTION · Issue 01 · Your flyer looks like garbage</title>
+    <meta
+      name="description"
+      content="A satirical monument to ugly AI-generated flyers. Look at it, feel the pain, then sign the petition to make it stop."
+    />
+    <meta name="theme-color" content="#050b19" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%81%EF%B8%8F%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      // Runs before first paint so people who already signed never see a flash of slop.
+      // Only with the unslop feature on (src/features.ts); Vite fills in the flag at build time.
+      try {
+        if ('%VITE_FEATURE_UNSLOP%' === 'true' && localStorage.getItem('eyepollution:signed') === '1') {
+          document.documentElement.dataset.theme = 'clean';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafaf7');
+        } else {
+          // Slop theme: start fetching the hero art before the CSS asks for it.
+          [
+            ['%BASE_URL%assets/backgrounds/hero-desktop.webp', '(min-width: 900px)'],
+            ['%BASE_URL%assets/backgrounds/hero-mobile.webp', '(max-width: 899px)'],
+            ['%BASE_URL%assets/backgrounds/nav-strip.webp', ''],
+          ].forEach(function (a) {
+            var l = document.createElement('link');
+            l.rel = 'preload';
+            l.as = 'image';
+            l.href = a[0];
+            if (a[1]) l.media = a[1];
+            document.head.appendChild(l);
+          });
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#petition">Skip to the petition</a>
+    <main id="app"></main>
+    <noscript>
+      <p class="noscript">EYE POLLUTION needs JavaScript to hurt your eyes properly.</p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

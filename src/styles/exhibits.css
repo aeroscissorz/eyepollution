@@ -1,0 +1,336 @@
+﻿/* AI-flyer exhibits and unslop overlays. Kept separate from the poster theme on purpose:
+   these are the glossy slop being mocked, so they must NOT pick up the poster look. */
+
+/* ==========================================================================
+   AI-FLYER EXHIBITS
+   The glossy slop being mocked: placeholder flyers on the Wall of Shame and
+   the Anatomy specimen. Deliberately the opposite of the zine around them.
+   ========================================================================== */
+.lens-flare {
+  position: absolute;
+  width: var(--size, 220px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0%, rgb(255 255 255 / 0.9) 6%, rgb(0 240 255 / 0.5) 16%, transparent 40%),
+    radial-gradient(circle, transparent 52%, rgb(255 43 214 / 0.35) 55%, transparent 60%);
+  mix-blend-mode: screen;
+  opacity: calc(0.25 + var(--glow) * 0.75);
+}
+.lens-flare::after {
+  content: '';
+  position: absolute;
+  left: -120%;
+  right: -120%;
+  top: 50%;
+  height: 4px;
+  translate: 0 -50%;
+  background: linear-gradient(90deg, transparent, rgb(0 240 255 / 0.8), #fff, rgb(255 43 214 / 0.8), transparent);
+  border-radius: 4px;
+}
+.starburst {
+  --burst-bg: radial-gradient(circle, #fff9b0 0%, #ffe600 40%, #ff7a00 100%);
+  --burst-ink: #b3001e;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size, 9rem);
+  aspect-ratio: 1;
+  padding: 1.4rem;
+  text-align: center;
+  font-family: var(--f-comic);
+  font-size: calc(var(--size, 9rem) * 0.15);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--burst-ink);
+  background: var(--burst-bg);
+  clip-path: polygon(50% 0%, 57.4% 12.7%, 69.1% 3.8%, 71.1% 18.4%, 85.4% 14.6%, 81.6% 28.9%, 96.2% 30.9%, 87.3% 42.6%, 100% 50%, 87.3% 57.4%, 96.2% 69.1%, 81.6% 71.1%, 85.4% 85.4%, 71.1% 81.6%, 69.1% 96.2%, 57.4% 87.3%, 50% 100%, 42.6% 87.3%, 30.9% 96.2%, 28.9% 81.6%, 14.6% 85.4%, 18.4% 71.1%, 3.8% 69.1%, 12.7% 57.4%, 0% 50%, 12.7% 42.6%, 3.8% 30.9%, 18.4% 28.9%, 14.6% 14.6%, 28.9% 18.4%, 30.9% 3.8%, 42.6% 12.7%);
+  filter: drop-shadow(0 0 calc(var(--glow) * 12px) rgb(255 230 0 / calc(var(--glow) * 0.9)));
+  rotate: calc(var(--k) * 12deg);
+}
+.ribbon {
+  display: inline-block;
+  padding: 0.45em 2.2em;
+  font-family: var(--f-condensed);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, #ff4f7a 0%, #ff1f4b 50%, #a3001f 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.1em) 50%, 100% 100%, 0 100%, 1.1em 50%);
+  text-shadow: 2px 2px 0 #5a0012;
+  rotate: calc(var(--k) * -1.5deg);
+}
+
+/* Placeholder flyer built in CSS */
+.flyer {
+  --fl-bg: radial-gradient(circle at 30% 20%, #5a0aa8, #12002e 70%);
+  --fl-title: var(--grad-sunset);
+  --fl-font: var(--f-condensed);
+  --fl-kicker-font: var(--f-script);
+  --fl-kicker: #ffe600;
+  --fl-border: var(--pink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  aspect-ratio: var(--fl-ratio, 3 / 4);
+  padding: 1.2rem 0.9rem 2.4rem;
+  overflow: hidden;
+  border: 3px solid var(--fl-border);
+  background: var(--fl-bg);
+  box-shadow: inset 0 0 calc(var(--glow) * 24px) var(--fl-border);
+  text-align: center;
+}
+.flyer__flare { --size: 130px; top: -20px; right: -20px; }
+.flyer__kicker {
+  font-family: var(--fl-kicker-font);
+  font-size: 1.05rem;
+  color: var(--fl-kicker);
+  text-shadow: 2px 2px 0 #000;
+  rotate: calc(var(--k) * -4deg);
+}
+.flyer__title {
+  font-family: var(--fl-font);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  background: var(--fl-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: calc(var(--outline) * 1px) #fff;
+  filter: drop-shadow(calc(var(--k) * 3px) calc(var(--k) * 3px) 0 #000) drop-shadow(0 0 calc(var(--glow) * 10px) var(--fl-border));
+  rotate: calc(var(--k) * -3deg);
+}
+.flyer__badge {
+  --size: 5.2rem;
+  position: absolute;
+  bottom: 2.2rem;
+  right: 0.4rem;
+  padding: 0.9rem;
+  font-size: 0.8rem;
+}
+.flyer__icons {
+  font-size: 1.3rem;
+  letter-spacing: 0.3em;
+}
+.flyer__fine {
+  font-family: var(--f-condensed);
+  font-size: 0.4rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.5);
+  max-width: 85%;
+}
+.flyer__bar {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.45rem 0.4rem;
+  font-family: var(--f-condensed);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #a3001f, #ff1f4b, #a3001f);
+}
+.flyer--v1 { --fl-bg: radial-gradient(circle at 70% 80%, #ff7a00, #3a0010 70%); --fl-title: var(--grad-gold); --fl-font: var(--f-western); --fl-border: var(--gold); --fl-ratio: 4 / 5; }
+.flyer--v2 { --fl-bg: linear-gradient(160deg, #001a3a, #000 60%, #3a0030); --fl-title: var(--grad-ice); --fl-font: var(--f-comic); --fl-kicker: var(--cyan); --fl-border: var(--cyan); --fl-ratio: 2 / 3; }
+.flyer--v3 { --fl-bg: radial-gradient(circle at 50% 0%, #0a5a2a, #001a0a 70%); --fl-title: var(--grad-toxic); --fl-font: var(--f-drip); --fl-kicker: var(--green); --fl-border: var(--green); }
+.flyer--v4 { --fl-bg: linear-gradient(200deg, #4a0060, #12002e 55%, #ff2bd6); --fl-title: linear-gradient(180deg, #fff, var(--pink)); --fl-font: var(--f-western); --fl-border: var(--pink); --fl-ratio: 4 / 5; }
+.flyer--v5 { --fl-bg: radial-gradient(circle at 20% 90%, #7a2c00, #1a0a00 70%); --fl-title: linear-gradient(180deg, #ffe600, #ff1f4b); --fl-font: var(--f-condensed); --fl-kicker: #ff7a00; --fl-border: #ff7a00; --fl-ratio: 3 / 5; }
+.flyer--v6 { --fl-bg: linear-gradient(180deg, #0b2a6b, #0b0320 60%, #b3001e); --fl-title: linear-gradient(180deg, #fff 40%, #ff4f7a); --fl-font: var(--f-western); --fl-kicker: #fff; --fl-border: #fff; }
+.flyer--v7 { --fl-bg: conic-gradient(from 200deg, #12002e, #5a0aa8, #00505a, #12002e); --fl-title: var(--grad-rainbow); --fl-font: var(--f-comic); --fl-kicker: var(--pink); --fl-border: #9d4dff; --fl-ratio: 1 / 1; }
+
+/* Anatomy specimen */
+.specimen {
+  position: relative;
+  width: min(100%, 26rem);
+  justify-self: center;
+  aspect-ratio: 3 / 4.3;
+  border: 4px solid var(--gold);
+  background:
+    radial-gradient(circle at 75% 15%, rgb(0 240 255 / 0.35), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgb(255 43 214 / 0.4), transparent 50%),
+    linear-gradient(180deg, #0b1a4a, #12002e 60%, #2a0030);
+  box-shadow: calc(var(--outline) * 12px) calc(var(--outline) * 12px) 0 var(--blue);
+  overflow: hidden;
+  rotate: calc(var(--k) * -1.5deg);
+}
+.specimen__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2rem 1rem 0;
+  gap: 0.35rem;
+  text-align: center;
+}
+.specimen [data-trope] {
+  position: relative;
+  outline: calc(var(--ring, 0) * 4px) solid var(--orange);
+  outline-offset: 4px;
+}
+.specimen__flare-wrap {
+  position: absolute !important;
+  top: -30px;
+  left: -30px;
+  width: 150px;
+  height: 150px;
+}
+.specimen__flare-wrap .anatomy__marker {
+  top: 68px;
+  left: 68px;
+}
+.specimen__flare {
+  --size: 150px;
+  top: 0;
+  left: 0;
+}
+.specimen__kicker {
+  font-family: var(--f-script);
+  font-size: 1.05rem;
+  color: #ffe600;
+  text-shadow: 2px 2px 0 #b3006b;
+  rotate: calc(var(--k) * -4deg);
+}
+.specimen__title {
+  font-family: var(--f-western);
+  font-size: 3.6rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  background: var(--grad-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(3px 3px 0 #12002e) drop-shadow(0 0 calc(var(--glow) * 14px) var(--pink));
+}
+.specimen__title2 {
+  font-family: var(--f-comic);
+  font-size: 2.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--cyan);
+  -webkit-text-stroke: 2px #fff;
+  text-shadow:
+    3px 3px 0 #12002e,
+    5px 5px 0 var(--pink),
+    0 0 calc(var(--glow) * 18px) var(--cyan);
+  rotate: calc(var(--k) * 3deg);
+}
+.specimen__astronaut {
+  position: absolute !important;
+  top: 32%;
+  right: 6%;
+  font-size: 3.4rem;
+  rotate: calc(var(--k) * 18deg);
+  filter: drop-shadow(0 0 calc(var(--glow) * 12px) var(--cyan));
+}
+.specimen__burst-wrap {
+  position: absolute !important;
+  top: 34%;
+  left: 4%;
+}
+.specimen__burst {
+  --size: 6rem;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+.specimen__date-wrap {
+  margin-top: auto;
+}
+.specimen__date {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1.1rem;
+}
+.specimen__icons {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+}
+.specimen__icons > span:not(.anatomy__marker) {
+  display: grid;
+  justify-items: center;
+  width: 3rem;
+}
+.specimen__icons small {
+  font-family: var(--f-condensed);
+  font-size: 0.32rem;
+  text-transform: uppercase;
+  color: #ddd;
+}
+.specimen__fine {
+  max-width: 90%;
+  font-family: var(--f-condensed);
+  font-size: 0.32rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
+}
+.specimen__bar {
+  align-self: stretch;
+  margin: 0.4rem -1rem 0;
+  padding: 0.5rem;
+  font-family: var(--f-condensed);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, #a3001f, #ff1f4b, #a3001f);
+}
+.specimen__bar .anatomy__marker {
+  left: 0.4rem;
+  top: -0.8rem;
+}
+.anatomy__marker {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.6rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  font: 700 0.78rem/1 var(--f-mono);
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-dark);
+  background: var(--orange);
+  border: 2px solid var(--ink-dark);
+  -webkit-text-stroke: 0;
+  -webkit-text-fill-color: var(--ink-dark);
+  text-shadow: none;
+  rotate: 0deg;
+  filter: none;
+}
+
+/* ---------- Unslop overlays ---------- */
+.unslop-veil {
+  --sat: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  visibility: hidden;
+  -webkit-backdrop-filter: saturate(var(--sat));
+  backdrop-filter: saturate(var(--sat));
+  background: rgb(250 250 247 / calc((1 - var(--sat)) * 0.35));
+}
+.unslop-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+  background: #fafaf7;
+}
+.unslop-wipe__text {
+  font: 600 1.1rem/1 var(--f-clean);
+  color: #55555c;
+  letter-spacing: 0.02em;
+}
+

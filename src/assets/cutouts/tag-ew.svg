@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230">
+  <!-- Spray-painted "EW!" graffiti tag in blue, with drips and an underline. -->
+  <defs>
+    <filter id="spray" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="x" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 0 0 0 10.6" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+    <g id="t" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M104 48 44 54 40 158 106 152M44 104 92 100"/>
+      <path d="M134 50 160 158 190 92 218 156 250 46"/>
+      <path d="M296 40 290 122"/>
+    </g>
+  </defs>
+  <g filter="url(#x)">
+    <use href="#t" stroke="#236cff" stroke-width="46" opacity=".35" filter="url(#spray)"/>
+    <path d="M28 200C110 184 220 212 330 186" fill="none" stroke="#050b19" stroke-width="16" stroke-linecap="round"/>
+    <path d="M28 200C110 184 220 212 330 186" fill="none" stroke="#ff650b" stroke-width="9" stroke-linecap="round"/>
+    <use href="#t" stroke="#050b19" stroke-width="40"/>
+    <use href="#t" stroke="#f5f2eb" stroke-width="32"/>
+    <use href="#t" stroke="#236cff" stroke-width="22"/>
+    <use href="#t" stroke="#8fb4ff" stroke-width="4" transform="translate(-4 -4)"/>
+    <circle cx="288" cy="160" r="18" fill="#050b19"/>
+    <circle cx="288" cy="160" r="14" fill="#f5f2eb"/>
+    <circle cx="288" cy="160" r="9" fill="#236cff"/>
+    <g stroke="#236cff" stroke-width="6" stroke-linecap="round">
+      <path d="M44 158v30M104 152v26M160 158v36M218 156v22M290 176v24"/>
+    </g>
+    <g fill="#236cff"><circle cx="44" cy="190" r="5"/><circle cx="160" cy="196" r="5"/><circle cx="290" cy="202" r="5"/></g>
+    <path d="M318 30l18 18M336 30l-18 18" stroke="#ff650b" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>
